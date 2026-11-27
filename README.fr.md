@@ -1,5 +1,7 @@
 [English](README.md) · **Français**
 
+Developpé par la Communauté des Communes de la Haute-Saintonge.
+
 # Pré-modération des publications (HumHub 1.19)
 
 Dans tous les espaces, les **publications, événements du calendrier et sondages** des membres ne sont plus
