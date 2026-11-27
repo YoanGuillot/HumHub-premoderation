@@ -73,7 +73,7 @@ To uninstall, disable the module; content still pending stays a draft of its aut
 
 ## Tested with
 
-HumHub 1.19.0, Calendar 1.9.9, Polls 1.5.2: pending state, invisibility to other members, blocked self-publishing,
+HumHub 1.19.4/1.19.5, Calendar 1.9.9, Polls 1.5.2: pending state, invisibility to other members, blocked self-publishing,
 approval, rejection, resubmission, notifications, exemptions, menu entry and queue rendering.
 
 ## License & author
