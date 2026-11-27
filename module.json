@@ -1,11 +1,23 @@
 {
     "id": "premoderation",
     "name": "Pré-modération des publications",
-    "description": "Les publications, événements et sondages des membres sont soumis à validation : seuls les modérateurs de l'espace peuvent les publier, les modifier ou les rejeter.",
+    "description": "Pre-moderation for posts, calendar events and polls: content created by members is held for approval by space moderators before it is published.",
     "version": "0.3.3",
     "humhub": {
-        "minVersion": "1.19"
+        "minVersion": "1.19",
+        "maxVersion": "1.19"
     },
-    "keywords": ["moderation", "approval", "validation", "pre-moderation"],
-    "licence": "AGPL-3.0-only"
+    "keywords": [
+        "moderation",
+        "approval",
+        "validation",
+        "pre-moderation",
+        "workflow"
+    ],
+    "licence": "AGPL-3.0-only",
+    "authors": [
+        {
+            "name": "Yoan Guillot"
+        }
+    ]
 }
