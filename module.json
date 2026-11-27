@@ -1,0 +1,11 @@
+{
+    "id": "premoderation",
+    "name": "Pré-modération des publications",
+    "description": "Les publications, événements et sondages des membres sont soumis à validation : seuls les modérateurs de l'espace peuvent les publier, les modifier ou les rejeter.",
+    "version": "0.3.3",
+    "humhub": {
+        "minVersion": "1.19"
+    },
+    "keywords": ["moderation", "approval", "validation", "pre-moderation"],
+    "licence": "AGPL-3.0-only"
+}
