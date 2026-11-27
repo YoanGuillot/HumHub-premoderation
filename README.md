@@ -1,4 +1,5 @@
 **English** · [Français](README.fr.md)
+Developped by Communauté des Communes de la Haute-saintonge
 
 # Pre-moderation for HumHub
 
