@@ -1,57 +1,80 @@
-# Pré-modération des publications (HumHub 1.19)
+**English** · [Français](README.fr.md)
 
-Dans tous les espaces, les **publications, événements du calendrier et sondages** des membres ne sont plus
-publiés directement : ils sont mis **en attente de validation**. Seuls les modérateurs peuvent les publier.
+# Pre-moderation for HumHub
 
-## Fonctionnement
+> **Beta** — tested on HumHub 1.19 only. Feedback and pull requests are welcome.
 
-- Un membre crée normalement sa publication, son événement ou son sondage.
-  Le contenu passe en **attente de validation** (badge « En attente de validation » ; techniquement, le module utilise l'état « brouillon » de HumHub) : seuls l'auteur et les modérateurs le voient.
-- Les modérateurs reçoivent une notification et trouvent la liste dans le menu de l'espace :
-  **« Contenus à valider (n) »**. Pour chaque publication :
-  - **Valider et publier** : la publication devient visible de tous (notifications habituelles envoyées à ce moment) ;
-  - **Ouvrir / modifier** : le modérateur peut corriger le texte avant de valider (menu « Modifier » de la publication) ;
-  - **Ne pas valider** (motif facultatif) : l'auteur est prévenu, le contenu reste invisible des autres (badge « Non validé »),
-    l'auteur peut le modifier puis cliquer sur « Publier le brouillon » pour le soumettre à nouveau.
-- Les modérateurs publient directement, sans validation.
+A HumHub module that lets members **propose** content that stays invisible to everyone else
+until a space moderator approves it. Think of it as a "submit for review" workflow for
+**posts, calendar events and polls**.
 
-**Qui est prévenu ?** Seuls les membres au rôle « Modérateur » de l'espace reçoivent la notification « à valider »
-(pas les administrateurs système, ni les administrateurs ou le propriétaire de l'espace). Si l'espace n'a aucun modérateur,
-ce sont l'administrateur et le propriétaire de l'espace qui sont prévenus, pour qu'aucune demande ne soit ignorée.
-Tous les administrateurs et le propriétaire de l'espace peuvent quand même valider depuis « Contenus à valider ».
+## Why
 
-**Qui est modérateur ?** Toute personne ayant le droit « Gérer le contenu » dans l'espace
-(propriétaire, administrateurs, modérateurs de l'espace) et les administrateurs système.
+By default, anyone allowed to create content in a space publishes instantly. In public
+spaces (intranets, municipalities, associations…) you may want a human to check content
+before it goes live — without taking away the members' ability to write it.
 
-## Espaces exemptés
+## Features
 
-*Administration > Modules > Pré-modération > Configurer* : choisir les espaces où les membres publient directement.
-Partout ailleurs, la validation reste obligatoire. Seuls les administrateurs système gèrent cette liste (les propriétaires
-d'espace ne peuvent pas s'exempter eux-mêmes). Un contenu déjà en attente dans un espace qui devient exempté reste en attente
-jusqu'à sa validation ; l'entrée de menu « Contenus à valider » reste visible tant qu'il en reste.
+- **Held for approval**: content created by non-moderators is saved in a pending state
+  (HumHub's *draft* state under the hood). Only the author and the space moderators can see it.
+- **"Awaiting approval" badge** on pending content (and "Not approved" after a rejection).
+- **Moderation queue** per space: menu entry *Content to approve (n)* with
+  **Approve & publish**, **Open / edit** (fix the text before publishing) and
+  **Reject** (optional reason).
+- **Notifications** (bell + e-mail): moderators are notified of new submissions; the author is
+  notified when the content is approved or rejected. Admins who are not moderators of the space are not spammed.
+- **Author can fix and resubmit** after a rejection.
+- **Per-space exemptions**: system administrators can exempt chosen spaces from moderation
+  (*Administration → Modules → Pre-moderation → Configure*).
+- Members cannot bypass the queue by self-publishing or by **scheduling** a post.
+- Covers **Post**, **Calendar** (CalendarEntry) and **Polls** out of the box; extend the list in `Module::$moderatedModels`.
+- Translations: English (source) and French.
+
+## Who is a moderator?
+
+Anyone with the *Manage content* permission in the space (space owner, admins, moderators)
+and system administrators: their content is published directly.
+New-submission notifications go to members with the **Moderator** role; if a space has none,
+the space admin/owner is notified instead so nothing is ignored.
+
+## Requirements
+
+- HumHub **1.19** (other versions untested)
+- Optional: Calendar and Polls modules (moderated only when installed)
+- A working HumHub queue (cron `queue/run`) for notifications
 
 ## Installation
 
-1. Copier le dossier `premoderation` dans `protected/modules/` (le dossier doit s'appeler exactement `premoderation`).
-2. Activer le module : *Administration > Modules*, ou en ligne de commande :
+1. Download the repository (*Code → Download ZIP*, or `git clone`) and copy it into `protected/modules/`
+   (or your custom modules directory). **The folder must be named exactly `premoderation`**: rename it
+   (e.g. `HumHub-premoderation-main` → `premoderation`) before enabling the module.
+   With git: `git clone https://github.com/YoanGuillot/HumHub-premoderation.git premoderation`
+2. Enable it in *Administration → Modules*, or:
    `php protected/yii module/enable premoderation`
-   (la table `premoderation_pending` est créée à l'activation).
-3. Vérifier que le traitement de la file de tâches HumHub tourne (cron `queue/run`), comme pour toutes les notifications.
+   (creates the `premoderation_pending` table).
 
-Pour désactiver : désactiver le module. Les publications encore en brouillon restent des brouillons de leurs auteurs.
+On Docker, put it in the volume that is mounted as the custom modules directory and make sure the
+files are readable by the web user (`www-data`).
 
-## Limites connues
+To uninstall, disable the module; content still pending stays a draft of its author.
 
-- Sont soumis à validation : les publications, les événements du calendrier et les sondages.
-  Les commentaires, fichiers, tâches, etc. restent directs. La liste est dans `moderatedModels` (`Module.php`).
-- La **modification d'un contenu déjà publié** n'est pas soumise à validation.
-- Les événements récurrents n'ont pas été testés.
-- Les membres ne peuvent plus **programmer** une publication (elle partirait sans validation).
-- Le module s'applique à tous les espaces, sauf ceux que l'administrateur exempte (voir « Espaces exemptés »).
-- Le membre voit « Brouillon » sur sa publication : prévenez-le dans la description de l'espace.
+## Known limitations
 
-## Test
+- Editing already-published content is **not** moderated.
+- Recurring calendar events are untested.
+- Members can no longer schedule posts.
+- Comments, files, tasks, etc. are not moderated.
+- The approve/reject buttons were not exercised in a real browser session by the author's automated tests;
+  please report any problem.
+- With themes that use a horizontal space menu, the menu entry may be hidden; the queue is still reachable at
+  `/s/<space-url>/premoderation/pending/index`.
 
-Testé sur HumHub 1.19.0 avec Calendrier 1.9.9 et Sondages 1.5.2 (instance locale) : mise en attente, invisibilité pour les autres membres,
-blocage de l'auto-publication, validation, refus, re-soumission, notifications, entrée de menu et rendu
-de la page de validation. Les actions du contrôleur (boutons) n'ont pas été testées en navigateur.
+## Tested with
+
+HumHub 1.19.0, Calendar 1.9.9, Polls 1.5.2: pending state, invisibility to other members, blocked self-publishing,
+approval, rejection, resubmission, notifications, exemptions, menu entry and queue rendering.
+
+## License & author
+
+© 2026 Yoan Guillot — released under the [GNU AGPL v3](LICENSE) (same as HumHub Community Edition).
