@@ -61,6 +61,6 @@ Version **bêta**, publiée sous licence AGPL-3.0-only. Auteur : Yoan Guillot. R
 
 ## Test
 
-Testé sur HumHub 1.19.0 avec Calendrier 1.9.9 et Sondages 1.5.2 (instance locale) : mise en attente, invisibilité pour les autres membres,
+Testé sur HumHub 1.19.4/1.19.5 avec Calendrier 1.9.9 et Sondages 1.5.2 (instance locale) : mise en attente, invisibilité pour les autres membres,
 blocage de l'auto-publication, validation, refus, re-soumission, notifications, entrée de menu et rendu
 de la page de validation. Les actions du contrôleur (boutons) n'ont pas été testées en navigateur.
